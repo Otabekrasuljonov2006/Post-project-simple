@@ -1,0 +1,27 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Login - Hell No{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Back to the page.</h1>
+    <p>Sign in and keep the noise out.</p>
+  </div>
+  <div class="panel">
+    <form class="form" method="post">
+      {% csrf_token %}
+      <div>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="your handle" required />
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="password" required />
+      </div>
+      <button type="submit">Login</button>
+      <div class="badge">New here? <a href="{% url 'register' %}">Create an account</a></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

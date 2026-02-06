@@ -1,0 +1,37 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Hell No{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="{% url 'my_posts' %}">Hell No</a>
+        <nav class="nav">
+          {% if user.is_authenticated %}
+            <a href="{% url 'my_posts' %}">My Posts</a>
+            <a href="{% url 'create' %}">Create</a>
+            <a class="button ghost" href="{% url 'logout' %}">Logout</a>
+          {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a class="button ghost" href="{% url 'register' %}">Register</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Built for focus. No noise.</p>
+      </div>
+    </footer>
+  </body>
+</html>

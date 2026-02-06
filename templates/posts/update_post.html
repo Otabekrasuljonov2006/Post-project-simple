@@ -1,0 +1,26 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Update Post - Hell No{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Polish the edges.</h1>
+    <p>Adjust the details without breaking the flow.</p>
+  </div>
+  <div class="panel">
+    <form class="form" method="post">
+      {% csrf_token %}
+      <div>
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" value="{{ post.title|default:'' }}" placeholder="headline" />
+      </div>
+      <div>
+        <label for="content">Content</label>
+        <textarea id="content" name="content" placeholder="rework the copy">{{ post.content|default:'' }}</textarea>
+      </div>
+      <button type="submit">Update</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

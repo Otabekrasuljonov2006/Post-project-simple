@@ -1,0 +1,26 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Create Post - Hell No{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Say it once.</h1>
+    <p>Short title, clean body. Press publish and move on.</p>
+  </div>
+  <div class="panel">
+    <form class="form" method="post">
+      {% csrf_token %}
+      <div>
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" placeholder="headline" required />
+      </div>
+      <div>
+        <label for="contnet">Content</label>
+        <textarea id="contnet" name="contnet" placeholder="keep it tight"></textarea>
+      </div>
+      <button type="submit">Publish</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

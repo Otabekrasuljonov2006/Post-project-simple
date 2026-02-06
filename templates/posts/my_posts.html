@@ -1,0 +1,44 @@
+﻿{% extends "base.html" %}
+
+{% block title %}My Posts - Hell No{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <div class="badge">Your feed</div>
+    <h1>Everything you have said.</h1>
+    <p>Drafts, notes, and clean statements. Keep it lean.</p>
+  </div>
+  <div class="panel">
+    <h2>Quick actions</h2>
+    <p>Create a new post or tune what already exists.</p>
+    <div class="card-actions">
+      <a class="button" href="{% url 'create' %}">New post</a>
+      <a class="button ghost" href="{% url 'my_posts' %}">Refresh</a>
+    </div>
+  </div>
+</section>
+
+<section class="grid">
+  {% for post in posts.all %}
+    <article class="card">
+      <div class="badge">Post</div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.content }}</p>
+      <div class="card-actions">
+        <a class="button ghost" href="{% url 'edit' post.id %}">Edit</a>
+        <a class="button" href="{% url 'delete' post.id %}">Delete</a>
+      </div>
+    </article>
+  {% empty %}
+    <article class="card">
+      <div class="badge">Empty</div>
+      <h3>No posts yet</h3>
+      <p>Start with a headline and a short paragraph. The rest can wait.</p>
+      <div class="card-actions">
+        <a class="button" href="{% url 'create' %}">Create your first post</a>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

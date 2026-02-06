@@ -1,0 +1,37 @@
+﻿{% extends "base.html" %}
+
+{% block title %}All Posts - Hell No{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <div class="badge">Public feed</div>
+    <h1>Everything, all at once.</h1>
+    <p>Lean scan of the latest posts from everyone.</p>
+  </div>
+  <div class="panel">
+    <h2>Shortlist view</h2>
+    <p>Jump into any post or create your own.</p>
+    <div class="card-actions">
+      <a class="button" href="{% url 'create' %}">Write a post</a>
+      <a class="button ghost" href="{% url 'my_posts' %}">My posts</a>
+    </div>
+  </div>
+</section>
+
+<section class="grid">
+  {% for post in all_posts %}
+    <article class="card">
+      <div class="badge">{{ post.user.username|default:"Anon" }}</div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.content }}</p>
+    </article>
+  {% empty %}
+    <article class="card">
+      <div class="badge">Empty</div>
+      <h3>No posts yet</h3>
+      <p>Start the first one and set the tone.</p>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

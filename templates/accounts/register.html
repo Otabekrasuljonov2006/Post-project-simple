@@ -1,0 +1,31 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Register - Hell No{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Start clean.</h1>
+    <p>Minimal account flow. No distractions. Just enough to get writing.</p>
+  </div>
+  <div class="panel">
+    <form class="form" method="post">
+      {% csrf_token %}
+      <div>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="choose a handle" required />
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="password" required />
+      </div>
+      <div>
+        <label for="conf_pas">Confirm password</label>
+        <input id="conf_pas" name="conf_pas" type="password" placeholder="repeat it" required />
+      </div>
+      <button type="submit">Create account</button>
+      <div class="badge">Already in? <a href="{% url 'login' %}">Login here</a></div>
+    </form>
+  </div>
+</section>
+{% endblock %}
